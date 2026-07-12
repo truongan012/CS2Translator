@@ -1,0 +1,210 @@
+Cao tốc Hàng Gai
+Cao tốc Hàng Bạc
+Cao tốc Hàng Đào
+Cao tốc Hàng Mã
+Cao tốc Đồng Xuân
+Cao tốc Lãn Ông
+Cao tốc Quán Sứ
+Cao tốc Tràng Tiền
+Cao tốc Đinh Tiên Hoàng
+Cao tốc Lê Thái Tổ
+Cao tốc Lý Thường Kiệt
+Cao tốc Trần Hưng Đạo
+Cao tốc Bà Triệu
+Cao tốc Hai Bà Trưng
+Cao tốc Kim Mã
+Cao tốc Nguyễn Thái Học
+Cao tốc Điện Biên Phủ
+Cao tốc Hùng Vương
+Cao tốc Phan Đình Phùng
+Cao tốc Thanh Niên
+Cao tốc Tây Sơn
+Cao tốc Trường Chinh
+Cao tốc Giải Phóng
+Cao tốc Nguyễn Trãi
+Cao tốc Hoàng Quốc Việt
+Cao tốc Cầu Giấy
+Cao tốc Láng
+Cao tốc Minh Khai
+Cao tốc Đại Cồ Việt
+Cao tốc Lê Duẩn
+Cao tốc Khâm Thiên
+Cao tốc Phố Huế
+Cao tốc Trần Khát Chân
+Cao tốc Bạch Mai
+Cao tốc Đội Cấn
+Cao tốc Thụy Khuê
+Cao tốc Âu Cơ
+Cao tốc Nghi Tàm
+Cao tốc Tố Tịch
+Cao tốc Trần Quốc Toản
+Cao tốc Vọng Hà
+Cao tốc Yên Phụ
+Cao tốc Tràng Thi
+Cao tốc Yết Kiêu
+Cao tốc Khương Đình
+Cao tốc Khương Hạ
+Cao tốc Khuất Duy Tiến
+Cao tốc Nguyễn Tuân
+Cao tốc Xuân Thủy
+Cao tốc Trần Duy Hưng
+Cao tốc Láng Hạ
+Cao tốc Nguyễn Văn Siêu
+Cao tốc Tạ Hiện
+Cao tốc Nhà Chung
+Cao tốc Vạn Kiếp
+Cao tốc Lê Lợi
+Cao tốc Nguyễn Huệ
+Cao tốc Đồng Khởi
+Cao tốc Nam Kỳ Khởi Nghĩa
+Cao tốc Võ Văn Kiệt
+Cao tốc Tôn Đức Thắng
+Cao tốc Nguyễn Thị Minh Khai
+Cao tốc Lê Thánh Tôn
+Cao tốc Bùi Viện
+Cao tốc Phạm Ngũ Lão
+Cao tốc Đề Thám
+Cao tốc Cách Mạng Tháng Tám
+Cao tốc Xô Viết Nghệ Tĩnh
+Cao tốc Ung Văn Khiêm
+Cao tốc Phạm Văn Đồng
+Cao tốc Trường Sa
+Cao tốc Hoàng Sa
+Cao tốc Cộng Hòa
+Cao tốc Mai Chí Thọ
+Cao tốc Võ Chí Công
+Cao tốc Nguyễn Hữu Thọ
+Cao tốc Lê Văn Lương
+Cao tốc Trần Não
+Cao tốc Lương Định Của
+Cao tốc Đỗ Xuân Hợp
+Cao tốc Lê Văn Việt
+Cao tốc Nguyễn Văn Linh
+Cao tốc Xa lộ Hà Nội
+Cao tốc Phạm Hùng
+Cao tốc Đồng Văn Cống
+Cao tốc Võ Văn Ngân
+Cao tốc Kha Vạn Cân
+Cao tốc Kinh Dương Vương
+Cao tốc Tên Lửa
+Cao tốc Lũy Bán Bích
+Cao tốc Tân Kỳ Tân Quý
+Cao tốc Hoàng Văn Thụ
+Cao tốc Nguyễn Văn Trỗi
+Cao tốc Trường Sơn
+Cao tốc Phan Đăng Lưu
+Cao tốc Phan Xích Long
+Cao tốc Nguyễn Trọng Tuyển
+Cao tốc Huỳnh Văn Bánh
+Cao tốc Đinh Bộ Lĩnh
+Cao tốc Nơ Trang Long
+Cao tốc Phan Văn Hớn
+Cao tốc Lê Văn Sỹ
+Cao tốc Lê Trọng Tấn
+Cao tốc Thoại Ngọc Hầu
+Cao tốc Mã Lò
+Cao tốc Lò Lu
+Cao tốc Phan Anh
+Cao tốc Đỗ Ngọc Thạch
+Cao tốc Nguyễn Hữu Cảnh
+Cao tốc Trần Quốc Thảo
+Cao tốc Lê Quý Đôn
+Cao tốc Nguyễn Chí Thanh
+Cao tốc Phan Văn Trị
+Cao tốc Tô Hiến Thành
+Cao tốc Trần Quang Khải
+Cao tốc Nguyễn Thị Định
+Cao tốc Nguyễn Văn Tăng
+Cao tốc Nguyễn Cơ Thạch
+Cao tốc Tố Hữu
+Cao tốc Nguyễn Bỉnh Khiêm
+Cao tốc Nguyễn Công Trứ
+Cao tốc Phan Huy Ích
+Cao tốc Bàu Cát
+Cao tốc Hồng Bàng
+Cao tốc Lạc Long Quân
+Cao tốc Tân Hòa Đông
+Cao tốc Bình Long
+Cao tốc Bắc Nam
+Cao tốc Bạch Đằng
+Cao tốc Trần Phú
+Cao tốc Nguyễn Văn Linh
+Cao tốc Duy Tân
+Cao tốc Quang Trung
+Cao tốc Hoàng Diệu
+Cao tốc Trưng Nữ Vương
+Cao tốc Phan Châu Trinh
+Cao tốc Nguyễn Tất Thành
+Cao tốc Võ Nguyên Giáp
+Cao tốc Hồ Nghinh
+Cao tốc Phan Bội Châu
+Cao tốc Đống Đa
+Cao tốc Nguyễn Tri Phương
+Cao tốc Trần Quang Diệu
+Cao tốc 2 Tháng 9
+Cao tốc Đại lộ Hòa Bình
+Cao tốc Trần Văn Khéo
+Cao tốc 30 Tháng 4
+Cao tốc Mậu Thân
+Cao tốc Hồ Chí Minh
+Cao tốc Trần Văn Giàu
+Cao tốc Lý Tự Trọng
+Cao tốc Nguyễn Du
+Cao tốc Trần Bình Trọng
+Cao tốc Phan Thanh Giản
+Cao tốc Tô Ngọc Vân
+Cao tốc Nguyễn Thiện Thuật
+Cao tốc Tôn Thất Thiệp
+Cao tốc Huỳnh Thúc Kháng
+Cao tốc Nguyễn Trung Trực
+Cao tốc Bến Nghé
+Cao tốc Chu Văn An
+Cao tốc Võ Thị Sáu
+Cao tốc 3 Tháng 2
+Cao tốc Thống Nhất
+Cao tốc Trần Nhật Duật
+Cao tốc Nguyễn Duy Hiệu
+Cao tốc Nguyễn Văn Hưởng
+Cao tốc Trần Cao Vân
+Cao tốc Nguyễn Hữu Tiến
+Cao tốc Trần Đại Nghĩa
+Cao tốc Trần Huy Liệu
+Cao tốc Phạm Ngọc Thạch
+Cao tốc Nguyễn Bỉnh Khiêm
+Cao tốc Nguyễn Công Trứ
+Cao tốc Hồng Bàng
+Cao tốc Lý Thái Tổ
+Cao tốc Đinh Bộ Lĩnh
+Cao tốc Lê Quang Định
+Cao tốc Lê Lai
+Cao tốc Mạc Thị Bưởi
+Cao tốc Đông Du
+Cao tốc Trần Khánh Dư
+Cao tốc Trần Nguyên Hãn
+Cao tốc Trần Quốc Toản
+Cao tốc Tống Duy Tân
+Cao tốc Nguyễn Trọng Quyền
+Cao tốc Bùi Xương Trạch
+Cao tốc Trần Thủ Độ
+Cao tốc Ngô Sĩ Liên
+Cao tốc Ngô Gia Tự
+Cao tốc Tô Hiệu
+Cao tốc Bùi Thị Xuân
+Cao tốc Lê Anh Xuân
+Cao tốc An Phú
+Cao tốc Thuốc Bắc
+Cao tốc Hàng Giấy
+Cao tốc Trương Hán Siêu
+Cao tốc Nguyễn Văn Tố
+Cao tốc Nguyễn Văn Bứa
+Cao tốc Nguyễn Văn Quỳ
+Cao tốc Trần Hữu Dực
+Cao tốc Nguyễn Thị Tú
+Cao tốc Minh Phụng
+Cao tốc Tân Hòa Đông
+Cao tốc Bình Long
+Cao tốc Bình Giã
+Cao tốc Nguyễn Trường Tộ
+Cao tốc Hàng Muối
+Cao tốc Hàng Buồm
+Cao tốc Cửa Đông
