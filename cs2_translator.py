@@ -34,7 +34,9 @@ BACKUP_COUNT = 3
 
 def main():
     print("Cities Skylines 2 Translation Utilities\n")
-    show_batch_menu()
+    while True:
+        if not show_batch_menu():
+            break
 
 
 def show_batch_menu():
@@ -75,9 +77,10 @@ def show_batch_menu():
         print("Clean completed.")
     else:
         print("Exiting.")
-        return
+        return False
 
-    input("Press Enter to exit")
+    input("Press Enter to continue")
+    return True
 
 
 def clean_directories():
