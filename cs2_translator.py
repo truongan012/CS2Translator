@@ -44,7 +44,7 @@ def show_batch_menu():
     print("1. Translate originals (original -> translated/untranslated)")
     print("2. Merge translated & untranslated -> merged")
     print("3. Install merged into mod locale folders (ru-RU & en-US)")
-    print("4. Build cs2lang.json from merged")
+    print("4. Update cs2lang.json from merged for new k-v pairs")
     print("5. Update values in untranslated from referrence")
     print("6. Clean directories (original, translated, untranslated, merged)")
     print("(Any other input will exit)")
@@ -66,8 +66,8 @@ def show_batch_menu():
         print("Install completed.")
     elif choice == "4":
         ensure_directories()
-        build_cs2lang_from_merged()
-        print("Built cs2lang.json from merged.")
+        update_cs2lang_from_merged()
+        print("Updated cs2lang.json from merged for new k-v pairs.")
     elif choice == "5":
         ensure_directories()
         update_untranslated_values_from_reference()
@@ -215,21 +215,35 @@ def install_merged_to_locales():
     copy_recursive(MERGED_PATH, dest_en, overwrite=True)
 
 
-def build_cs2lang_from_merged():
+def update_cs2lang_from_merged():
     if not MERGED_PATH.exists():
         print(f"Merged path '{MERGED_PATH}' does not exist.")
         return
 
-    combined = {}
+    # Load existing cs2lang.json
+    existing_cs2lang = read_json_file(BK_FILE) or {}
+    if not isinstance(existing_cs2lang, dict):
+        existing_cs2lang = {}
+
+    # Collect all keys from merged files
+    merged_keys = {}
     for file_path in MERGED_PATH.rglob("*.json"):
         data = read_json_file(file_path)
         if isinstance(data, dict):
-            combined.update(data)
+            merged_keys.update(data)
 
-    if not combined:
-        print("No data found in merged to build cs2lang.json")
+    if not merged_keys:
+        print("No data found in merged to update cs2lang.json")
         return
 
+    # Find new keys that don't exist in cs2lang.json
+    new_keys = {k: v for k, v in merged_keys.items() if k not in existing_cs2lang}
+
+    if not new_keys:
+        print("No new keys found in merged. cs2lang.json is up to date.")
+        return
+
+    # Backup existing cs2lang.json
     if BK_FILE.exists():
         backup_path = BK_FILE.with_name(f"{BK_FILE.name}.bak.{time.strftime('%Y%m%d%H%M%S')}")
         try:
@@ -238,7 +252,10 @@ def build_cs2lang_from_merged():
         except Exception as exc:
             print(f"Warning: failed to backup existing cs2lang.json: {exc}")
 
-    write_json_file(BK_FILE, combined)
+    # Update cs2lang.json with new keys
+    existing_cs2lang.update(new_keys)
+    write_json_file(BK_FILE, existing_cs2lang)
+    print(f"Added {len(new_keys)} new keys to cs2lang.json")
 
 
 def prune_old_backups(source_file: Path, keep: int = 3):
