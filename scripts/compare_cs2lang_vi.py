@@ -7,7 +7,7 @@ from pathlib import Path
 from typing import Any
 
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent.parent
 CS2LANG_PATH = ROOT / "cs2lang.json"
 VI_PATH = ROOT / "referrence" / "vi.json"
 OUTPUT_DIR = ROOT / "differences"
