@@ -12,5 +12,9 @@ logs/
 # Virtual environments
 .venv
 .vscode
-I18NEverywhere/
-differences/
+
+# User generated files
+I18NEverywhere
+differences
+input
+output
