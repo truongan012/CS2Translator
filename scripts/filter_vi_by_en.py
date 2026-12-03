@@ -8,10 +8,10 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parent.parent
-EN_PATH = ROOT / "referrence" / "en.json"
-VI_PATH = ROOT / "referrence" / "vi.json"
-FILTERED_VI_PATH = ROOT / "referrence" / "vi_filtered.json"
-MISSING_KEYS_PATH = ROOT / "referrence" / "keys_missing_in_vi.txt"
+EN_PATH = ROOT / "input" / "en.json"
+VI_PATH = ROOT / "input" / "vi.json"
+FILTERED_VI_PATH = ROOT / "logs" / "vi_filtered.json"
+MISSING_KEYS_PATH = ROOT / "logs" / "keys_missing_in_vi.txt"
 
 
 def load_json_object(path: Path) -> dict[str, Any]:

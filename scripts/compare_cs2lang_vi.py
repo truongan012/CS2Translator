@@ -8,8 +8,9 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parent.parent
-CS2LANG_PATH = ROOT / "cs2lang.json"
-VI_PATH = ROOT / "referrence" / "vi.json"
+EN_PATH = ROOT / "input" / "en.json"
+CS2LANG_PATH = ROOT / "referrence" / "cs2lang.json"
+VI_PATH = ROOT / "input" / "vi.json"
 OUTPUT_DIR = ROOT / "differences"
 
 
@@ -34,6 +35,7 @@ def write_json(path: Path, data: dict[str, Any]) -> None:
 
 
 def compare(
+    en: dict[str, Any],
     cs2lang: dict[str, Any],
     vi: dict[str, Any],
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
@@ -45,11 +47,17 @@ def compare(
     value_differences = sorted_mapping(
         {
             key: {
+                "en": en[key],
                 "cs2lang": cs2lang[key],
                 "vi": vi[key],
             }
-            for key in cs2lang_keys & vi_keys
-            if cs2lang[key] != vi[key]
+            for key in cs2lang_keys & vi_keys & en.keys()
+            if en[key] not in (None, "")
+            and (
+                cs2lang[key] != vi[key]
+                or en[key] != cs2lang[key]
+                or en[key] != vi[key]
+            )
         }
     )
 
@@ -58,7 +66,13 @@ def compare(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="So sánh key và value giữa cs2lang.json và referrence/vi.json."
+        description="So sánh value giữa input/en.json, cs2lang.json và input/vi.json."
+    )
+    parser.add_argument(
+        "--en",
+        type=Path,
+        default=EN_PATH,
+        help="Đường dẫn file en.json",
     )
     parser.add_argument(
         "--cs2lang",
@@ -85,13 +99,14 @@ def main() -> int:
     args = parse_args()
 
     try:
+        en = load_json_object(args.en)
         cs2lang = load_json_object(args.cs2lang)
         vi = load_json_object(args.vi)
     except (OSError, json.JSONDecodeError, ValueError) as error:
         print(f"Lỗi đọc JSON: {error}", file=sys.stderr)
         return 1
 
-    vi_only, cs2lang_only, value_differences = compare(cs2lang, vi)
+    vi_only, cs2lang_only, value_differences = compare(en, cs2lang, vi)
     args.output.mkdir(parents=True, exist_ok=True)
 
     outputs = {

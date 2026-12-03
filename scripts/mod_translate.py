@@ -9,7 +9,7 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE_PATH = ROOT / "input" / "mod_en.json"
-TRANSLATED_PATH = ROOT / "referrence" / "my_mod_translated.json"
+TRANSLATED_PATH = ROOT / "referrence" / "mod_translated.json"
 OUTPUT_PATH = ROOT / "output" / "mod_vi.json"
 MISSING_PATH = ROOT / "logs" / "missing_mod_vi_keys.json"
 
