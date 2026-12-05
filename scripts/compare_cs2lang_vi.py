@@ -52,12 +52,7 @@ def compare(
                 "vi": vi[key],
             }
             for key in cs2lang_keys & vi_keys & en.keys()
-            if en[key] not in (None, "")
-            and (
-                cs2lang[key] != vi[key]
-                or en[key] != cs2lang[key]
-                or en[key] != vi[key]
-            )
+            if en[key] not in (None, "") and cs2lang[key] != vi[key]
         }
     )
 
@@ -66,7 +61,10 @@ def compare(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="So sánh value giữa input/en.json, cs2lang.json và input/vi.json."
+        description=(
+            "So sánh value giữa cs2lang.json và input/vi.json; "
+            "input/en.json chỉ dùng làm giá trị tham khảo."
+        )
     )
     parser.add_argument(
         "--en",
