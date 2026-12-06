@@ -92,13 +92,11 @@ python scripts\sort_json_keys.py input --recursive
 
 Sắp xếp key alphabet trực tiếp trong file JSON; khi truyền thư mục, mặc định chỉ quét thư mục đó, thêm `--recursive` để quét cả thư mục con. Vì script ghi đè file, hãy chọn đúng đường dẫn trước khi chạy.
 
-`check_cs2lang_untranslated.py` là tiện ích kiểm tra heuristic riêng cho `scripts\cs2lang.json` (không phải `referrence\cs2lang.json`). Chạy từ thư mục gốc:
+`check_untranslated.py` nhận một file JSON object bất kỳ và ghi các cặp key-value chưa được nhận diện là tiếng Việt vào `logs\untranslated_<tên-file>.json`. Giá trị không phải chuỗi, chuỗi rỗng và chuỗi không có dấu tiếng Việt được giữ lại để kiểm tra:
 
 ```powershell
-python scripts\check_cs2lang_untranslated.py
+python scripts\check_untranslated.py referrence\cs2lang.json
 ```
-
-Kết quả `untranslated_cs2lang.json` được ghi ở thư mục hiện hành. Script dùng `langdetect` nếu có; nếu chưa cài, script sẽ thử cài package này.
 
 ## Quy trình dịch chuỗi của mod
 
