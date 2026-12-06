@@ -83,7 +83,7 @@
   "Assets.DESCRIPTION[RetainingWall01]": "Mạng được hạ thấp dưới địa hình với một hoặc hai bức tường dọc theo một hoặc cả hai bên. Có thể áp dụng cho bên trái hoặc bên phải của mạng áp dụng.",
   "Assets.DESCRIPTION[Tunnel01]": "Buộc mạng trở thành một đường hầm. Hình ảnh đường hầm bắt buộc thường không được mong muốn. Chỉ sử dụng nếu cần thiết.",
   "Assets.NAME[Elevated01]": "Nâng Cao",
-  "Assets.NAME[Quay01]": "Quay",
+  "Assets.NAME[Quay01]": "Bờ kè",
   "Assets.NAME[RetainingWall01]": "Tường chắn",
   "Assets.NAME[Tunnel01]": "Đường hầm",
   "BetterBulldozer.SECTION_TITLE[Radius]": "Bán kính",
