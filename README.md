@@ -44,21 +44,21 @@ python scripts\update_cs2lang_from_mine.py
 ### 3. Tạo JSON tiếng Việt cuối cùng
 
 ```powershell
-python scripts\vi_translate.py
+python scripts\translate.py
 ```
 
-Tạo `output\vi.json` theo thứ tự ưu tiên: `referrence\my_update.json`, sau đó `input\vi.json`; key chưa có bản dịch được giữ nguyên giá trị từ `input\en.json` và ghi vào `logs\missing_vi_keys.json`. Có thể đổi các file đầu vào/đầu ra bằng `--en`, `--vi`, `--my-update`, `--output` và `--missing-output`.
+Mặc định, tạo `output\vi.json` từ `input\en.json` và `referrence\vi.json`; key chưa có bản dịch được giữ nguyên giá trị nguồn và ghi vào `logs\missing_vi_keys.json`. Có thể truyền file nguồn và file bản dịch bằng hai tham số vị trí; `--output` và `--missing-output` đổi đường dẫn kết quả. Dùng `--overrides referrence\my_update.json` để ưu tiên các bản dịch cập nhật thủ công hơn file bản dịch tham chiếu.
 
-Nếu có một file JSON chứa các bản dịch bổ sung (mặc định là `referrence\asset_names_vi.json`), ghép chúng vào kết quả sau khi tạo `output\vi.json`:
+Để cập nhật các giá trị trong một file đầu ra bằng dữ liệu từ file đầu vào:
 
 ```powershell
-python scripts\update_vi.py
+python scripts\update_translation.py referrence\asset_names_vi.json output\vi.json
 ```
 
-Script cập nhật hoặc thêm các key từ file đầu vào vào `output\vi.json`. Có thể truyền đường dẫn file đầu vào trực tiếp; `--reference` chỉ được dùng để khởi tạo output nếu `output\vi.json` chưa tồn tại:
+Mặc định, script chỉ cập nhật những key đã có trong output. Thêm `--add-missing` để chép thêm key mới từ input:
 
 ```powershell
-python scripts\update_vi.py path\to\updates.json
+python scripts\update_translation.py referrence\asset_names_vi.json output\vi.json --add-missing
 ```
 
 Để tạo bản dịch bằng Ollama, trước tiên khởi động Ollama và đảm bảo model `gemma4:e4b` đã được tải. Chạy từ thư mục gốc:
@@ -102,13 +102,13 @@ Kết quả `untranslated_cs2lang.json` được ghi ở thư mục hiện hành
 
 ## Quy trình dịch chuỗi của mod
 
-Sau khi có `input\mod_en.json`, biên tập các bản dịch trong `referrence\mod_translated.json` rồi chạy:
+Sau khi có `input\mod_en.json`, biên tập các bản dịch trong `referrence\mod_vi.json` rồi chạy:
 
 ```powershell
-python scripts\mod_translate.py
+python scripts\translate.py input\mod_en.json referrence\mod_vi.json
 ```
 
-Tạo `output\mod_vi.json` theo các key của `input\mod_en.json`; key đã dịch lấy giá trị từ `referrence\mod_translated.json`, key còn thiếu giữ nguyên tiếng Anh và được liệt kê trong `logs\missing_mod_vi_keys.json`. Có thể truyền file nguồn và file dịch thay thế dưới dạng hai tham số vị trí; `--output` và `--missing-output` đổi đường dẫn kết quả.
+Tạo `output\mod_vi.json` theo các key của `input\mod_en.json`; key đã dịch lấy giá trị từ `referrence\mod_vi.json`, key còn thiếu giữ nguyên tiếng Anh và được liệt kê trong `logs\missing_mod_vi_keys.json`. Có thể bỏ tham số file bản dịch để dùng mặc định `referrence\mod_vi.json`; `--output` và `--missing-output` đổi đường dẫn kết quả.
 
 ## Cài bản dịch vào game
 
