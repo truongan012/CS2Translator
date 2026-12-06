@@ -7,11 +7,18 @@ import os
 import hashlib
 import threading
 import logging
+import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
+from pathlib import Path
 
 # =====================================================
 # CONFIG
 # =====================================================
+
+ROOT = Path(__file__).resolve().parent.parent
+INPUT_PATH = ROOT / "input" / "en.json"
+OUTPUT_PATH = ROOT / "output" / "vi_ai.json"
+GLOSSARY_PATH = ROOT / "referrence" / "glossary.json"
 
 OLLAMA_URL = "http://localhost:11434/api/generate"
 MODEL = "gemma4:e4b"
@@ -30,44 +37,42 @@ CHECK_ICON_POSITION = True
 # LOGGING (FULL LOG + FAILED KEYS)
 # =====================================================
 
-LOG_DIR = "logs"
-os.makedirs(LOG_DIR, exist_ok=True)
-
-timestamp = time.strftime("%Y%m%d_%H%M%S")
-
-FULL_LOG_PATH = os.path.join(LOG_DIR, f"translate_full_{timestamp}.log")
-FAILED_KEYS_PATH = os.path.join(LOG_DIR, f"failed_keys_{timestamp}.log")
+LOG_DIR = ROOT / "logs"
 
 logger = logging.getLogger("translator")
 logger.setLevel(logging.INFO)
 logger.propagate = False
 
-log_format = logging.Formatter(
-    "%(asctime)s | %(levelname)s | %(threadName)s | %(message)s",
-    datefmt="%H:%M:%S"
-)
-
-# -------------------------
-# Console
-# -------------------------
-console_handler = logging.StreamHandler(sys.stdout)
-console_handler.setLevel(logging.INFO)
-console_handler.setFormatter(log_format)
-logger.addHandler(console_handler)
-
-# -------------------------
-# Full log file (ALL)
-# -------------------------
-full_file_handler = logging.FileHandler(FULL_LOG_PATH, encoding="utf-8")
-full_file_handler.setLevel(logging.INFO)
-full_file_handler.setFormatter(log_format)
-logger.addHandler(full_file_handler)
-
-logger.info("Logger initialized")
-logger.info(f"Full log: {FULL_LOG_PATH}")
-logger.info(f"Failed keys log: {FAILED_KEYS_PATH}")
-
 failed_lock = threading.Lock()
+
+
+def configure_logging():
+    global FAILED_KEYS_PATH
+
+    LOG_DIR.mkdir(parents=True, exist_ok=True)
+    timestamp = time.strftime("%Y%m%d_%H%M%S")
+    full_log_path = LOG_DIR / f"translate_full_{timestamp}.log"
+    FAILED_KEYS_PATH = LOG_DIR / f"failed_keys_{timestamp}.log"
+
+    log_format = logging.Formatter(
+        "%(asctime)s | %(levelname)s | %(threadName)s | %(message)s",
+        datefmt="%H:%M:%S"
+    )
+
+    console_handler = logging.StreamHandler(sys.stdout)
+    console_handler.setLevel(logging.INFO)
+    console_handler.setFormatter(log_format)
+    logger.addHandler(console_handler)
+
+    full_file_handler = logging.FileHandler(full_log_path, encoding="utf-8")
+    full_file_handler.setLevel(logging.INFO)
+    full_file_handler.setFormatter(log_format)
+    logger.addHandler(full_file_handler)
+
+    logger.info("Logger initialized")
+    logger.info(f"Full log: {full_log_path}")
+    logger.info(f"Failed keys log: {FAILED_KEYS_PATH}")
+
 
 def log_failed_key(key, error_type, block_index=None):
     with failed_lock:
@@ -83,14 +88,18 @@ def log_failed_key(key, error_type, block_index=None):
 # GLOSSARY
 # =====================================================
 
-def load_glossary():
-    if os.path.exists("glossary.json"):
-        with open("glossary.json", "r", encoding="utf-8") as f:
-            logger.info(f"Glossary loaded ({len(json.load(open('glossary.json', encoding='utf-8'))) } terms)")
-            return json.load(f)
+def load_glossary(path):
+    if path.exists():
+        with path.open("r", encoding="utf-8-sig") as f:
+            glossary = json.load(f)
+        if not isinstance(glossary, dict):
+            raise ValueError(f"Glossary must be a JSON object: {path}")
+        logger.info(f"Glossary loaded ({len(glossary)} terms): {path}")
+        return glossary
+    logger.info(f"Glossary not found; continuing without glossary: {path}")
     return {}
 
-GLOSSARY = load_glossary()
+GLOSSARY = {}
 
 def glossary_prompt():
     if not GLOSSARY:
@@ -104,7 +113,7 @@ def glossary_prompt():
 # SYSTEM PROMPT
 # =====================================================
 
-SYSTEM_PROMPT = f"""
+SYSTEM_PROMPT_TEMPLATE = """
 You are a Vietnamese localization engine specialized in modern city-builder games.
 
 You must behave deterministically and consistently.
@@ -235,8 +244,13 @@ FORMAT RULES
 
 Think in structural patterns, not line-by-line.
 
-{glossary_prompt()}
+__GLOSSARY_PROMPT__
 """
+
+SYSTEM_PROMPT = SYSTEM_PROMPT_TEMPLATE.replace(
+    "__GLOSSARY_PROMPT__",
+    glossary_prompt(),
+)
 
 # =====================================================
 # UTILS
@@ -433,7 +447,7 @@ def call_ollama(prompt):
         "stream": False,
         "think": False,
         "options": {
-            "temperature": 0.2,
+            "temperature": 0.25,
             "num_ctx": 8192
         }
     }
@@ -557,7 +571,9 @@ def translate_block(block):
 # =====================================================
 
 def save_progress(path, data):
-    tmp = path + ".tmp"
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(path.name + ".tmp")
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
     os.replace(tmp, path)
@@ -567,6 +583,8 @@ def save_progress(path, data):
 # =====================================================
 
 def translate_file(input_path, output_path):
+    input_path = Path(input_path)
+    output_path = Path(output_path)
 
     logger.info("=== TRANSLATION START ===")
     global_start_time = time.time()
@@ -673,9 +691,39 @@ def translate_file(input_path, output_path):
 # ENTRY
 # =====================================================
 
-if __name__ == "__main__":
-    if len(sys.argv) != 3:
-        print("Usage: python ai_translate.py input.json output.json")
-        sys.exit(1)
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Translate a JSON file with Ollama and save resumable progress."
+    )
+    parser.add_argument(
+        "input",
+        nargs="?",
+        type=Path,
+        default=INPUT_PATH,
+        help=f"Source JSON (default: {INPUT_PATH})",
+    )
+    parser.add_argument(
+        "output",
+        nargs="?",
+        type=Path,
+        default=OUTPUT_PATH,
+        help=f"Translated JSON (default: {OUTPUT_PATH})",
+    )
+    parser.add_argument(
+        "--glossary",
+        type=Path,
+        default=GLOSSARY_PATH,
+        help=f"Optional glossary JSON (default: {GLOSSARY_PATH})",
+    )
+    return parser.parse_args()
 
-    translate_file(sys.argv[1], sys.argv[2])
+
+if __name__ == "__main__":
+    args = parse_args()
+    configure_logging()
+    GLOSSARY = load_glossary(args.glossary)
+    SYSTEM_PROMPT = SYSTEM_PROMPT_TEMPLATE.replace(
+        "__GLOSSARY_PROMPT__",
+        glossary_prompt(),
+    )
+    translate_file(args.input, args.output)

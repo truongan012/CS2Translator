@@ -7,7 +7,7 @@ Các script Python trong `scripts\` hỗ trợ lấy dữ liệu localization c�
 - Python 3.14 trở lên.
 - Cài các dependency của project bằng `uv sync` (hoặc cài `openpyxl` và `requests` trong môi trường Python đang dùng).
 - Các lệnh `export_json_to_excel.py` và `import_mine_from_excel.py` cần `openpyxl`.
-- `ai_translate.py` cần Ollama đang chạy tại `http://localhost:11434` và model `gemma4:e4b` đã có sẵn. File `glossary.json` ở thư mục gốc là tùy chọn.
+- `ai_translate.py` cần Ollama đang chạy tại `http://localhost:11434` và model `gemma4:e4b` đã có sẵn. File thuật ngữ tùy chọn nằm ở `referrence\glossary.json`.
 
 Trên Windows có thể gọi Python trong virtual environment bằng `.venv\Scripts\python.exe`; ví dụ bên dưới dùng lệnh `python`.
 
@@ -61,13 +61,20 @@ Script cập nhật hoặc thêm các key từ file đầu vào vào `output\vi.
 python scripts\update_vi.py path\to\updates.json
 ```
 
-Để tạo bản dịch bằng mô hình AI thay vì biên tập thủ công, có thể chạy script riêng này với file nguồn và file đích tùy chọn:
+Để tạo bản dịch bằng Ollama, trước tiên khởi động Ollama và đảm bảo model `gemma4:e4b` đã được tải. Chạy từ thư mục gốc:
 
 ```powershell
-python scripts\ai_translate.py input\en.json output\vi_ai.json
+ollama pull gemma4:e4b
+python scripts\ai_translate.py
 ```
 
-Script gửi các chuỗi đến Ollama theo lô, giữ nguyên key và cấu trúc token/định dạng cần thiết; nếu file đích đã tồn tại, các key đã có sẽ được giữ lại để tiếp tục chạy. Kết quả không tự động thay thế `output\vi.json`; hãy kiểm tra/ghép bản dịch phù hợp trước khi cài. Log chi tiết và danh sách key lỗi được ghi vào `logs\`.
+Mặc định script đọc `input\en.json`, ghi kết quả vào `output\vi_ai.json` và nạp glossary từ `referrence\glossary.json` nếu file này tồn tại. Các mặc định được xác định theo vị trí script nên vẫn hoạt động khi chạy lệnh từ thư mục khác. Có thể truyền file nguồn, file đích và glossary khác:
+
+```powershell
+python scripts\ai_translate.py input\en.json output\vi_ai.json --glossary referrence\glossary.json
+```
+
+Tham số `--glossary` là tùy chọn; glossary phải là JSON object ánh xạ thuật ngữ nguồn sang bản dịch. Script gửi value đến Ollama theo lô, giữ nguyên key và bảo toàn token/định dạng cần thiết. Nếu file đích đã có, các key hiện hữu được giữ lại và chỉ dịch key còn thiếu, vì vậy có thể chạy lại để tiếp tục. Kết quả AI được lưu riêng, không tự động thay thế `output\vi.json`; hãy kiểm tra và ghép bản dịch phù hợp trước khi cài. Log đầy đủ và danh sách key lỗi theo từng lần chạy được ghi vào `logs\`.
 
 ### 4. Kiểm tra/làm sạch dữ liệu (tùy chọn)
 
