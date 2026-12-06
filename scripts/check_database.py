@@ -9,8 +9,8 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 EN_PATH = ROOT / "input" / "en.json"
-CS2LANG_PATH = ROOT / "referrence" / "cs2lang.json"
-VI_PATH = ROOT / "input" / "vi.json"
+DATABASE_PATH = ROOT / "referrence" / "database.json"
+VI_PATH = ROOT / "referrence" / "vi.json"
 OUTPUT_DIR = ROOT / "differences"
 
 
@@ -36,33 +36,33 @@ def write_json(path: Path, data: dict[str, Any]) -> None:
 
 def compare(
     en: dict[str, Any],
-    cs2lang: dict[str, Any],
+    database: dict[str, Any],
     vi: dict[str, Any],
 ) -> tuple[dict[str, Any], dict[str, Any], dict[str, Any]]:
-    cs2lang_keys = set(cs2lang)
+    database_keys = set(database)
     vi_keys = set(vi)
 
-    vi_only = sorted_mapping({key: vi[key] for key in vi_keys - cs2lang_keys})
-    cs2lang_only = sorted_mapping({key: cs2lang[key] for key in cs2lang_keys - vi_keys})
+    vi_only = sorted_mapping({key: vi[key] for key in vi_keys - database_keys})
+    database_only = sorted_mapping({key: database[key] for key in database_keys - vi_keys})
     value_differences = sorted_mapping(
         {
             key: {
                 "en": en[key],
-                "cs2lang": cs2lang[key],
+                "database": database[key],
                 "vi": vi[key],
             }
-            for key in cs2lang_keys & vi_keys & en.keys()
-            if en[key] not in (None, "") and cs2lang[key] != vi[key]
+            for key in database_keys & vi_keys & en.keys()
+            if en[key] not in (None, "") and database[key] != vi[key]
         }
     )
 
-    return vi_only, cs2lang_only, value_differences
+    return vi_only, database_only, value_differences
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description=(
-            "So sánh value giữa cs2lang.json và input/vi.json; "
+            "So sánh value giữa database.json và referrence/vi.json; "
             "input/en.json chỉ dùng làm giá trị tham khảo."
         )
     )
@@ -73,10 +73,10 @@ def parse_args() -> argparse.Namespace:
         help="Đường dẫn file en.json",
     )
     parser.add_argument(
-        "--cs2lang",
+        "--database",
         type=Path,
-        default=CS2LANG_PATH,
-        help="Đường dẫn file cs2lang JSON",
+        default=DATABASE_PATH,
+        help="Đường dẫn file database JSON",
     )
     parser.add_argument(
         "--vi",
@@ -98,18 +98,18 @@ def main() -> int:
 
     try:
         en = load_json_object(args.en)
-        cs2lang = load_json_object(args.cs2lang)
+        database = load_json_object(args.database)
         vi = load_json_object(args.vi)
     except (OSError, json.JSONDecodeError, ValueError) as error:
         print(f"Lỗi đọc JSON: {error}", file=sys.stderr)
         return 1
 
-    vi_only, cs2lang_only, value_differences = compare(en, cs2lang, vi)
+    vi_only, database_only, value_differences = compare(en, database, vi)
     args.output.mkdir(parents=True, exist_ok=True)
 
     outputs = {
         "vi_only.json": vi_only,
-        "cs2lang_only.json": cs2lang_only,
+        "database_only.json": database_only,
         "value_differences.json": value_differences,
     }
 
@@ -120,10 +120,10 @@ def main() -> int:
         print(f"Lỗi ghi file: {error}", file=sys.stderr)
         return 1
 
-    print(f"Da tao ket qua trong: {args.output}")
-    print(f"Key chi co trong vi.json: {len(vi_only)}")
-    print(f"Key chi co trong cs2lang.json: {len(cs2lang_only)}")
-    print(f"Key trung nhung gia tri khac: {len(value_differences)}")
+    print(f"Đã tạo kết quả trong: {args.output}")
+    print(f"Key chỉ có trong vi.json: {len(vi_only)}")
+    print(f"Key chỉ có trong database.json: {len(database_only)}")
+    print(f"Key trùng nhưng có giá trị khác: {len(value_differences)}")
 
     return 0
 
