@@ -690,7 +690,7 @@
   "Options.GROUP[ZoneColorChanger.ZoneColorChanger.Mod.OptionsGroup]": "Cài đặt",
   "Options.INPUT_MAP[Anarchy.Anarchy.AnarchyMod]": "Anarchy",
   "Options.INPUT_MAP[AreaBulldozer.AreaBulldozer.Mod]": "Area Bulldozer",
-  "Options.INPUT_MAP[JunctionRules.JunctionRules.Mod]": "Quy tắc giao lộ",
+  "Options.INPUT_MAP[JunctionRules.JunctionRules.Mod]": "Junction Rules",
   "Options.INPUT_MAP[MoveIt.MoveIt.Mod]": "Move It",
   "Options.INPUT_MAP[Traffic.Traffic.Mod]": "Mod Traffic",
   "Options.JunctionRules.JunctionRules.Mod.BOXPAINTLAYERS[AllButVehicles]": "Mọi thứ trừ phương tiện (giá trị G87)",
@@ -1452,13 +1452,13 @@
   "Options.OPTION_DESCRIPTION[ZoneColorChanger.ZoneColorChanger.Mod.Setting.RecolorIcons]": "Khi bật, biểu tượng khu vực sẽ được cập nhật theo màu đã chọn. Thay đổi có hiệu lực khi mở lại thanh công cụ khu vực. Tắt tùy chọn này yêu cầu khởi động lại để có hiệu lực.",
   "Options.SECTION[AchievementFixer.AchievementFixer.Mod]": "Achievement Fixer",
   "Options.SECTION[Anarchy.Anarchy.AnarchyMod]": "Anarchy",
-  "Options.SECTION[AreaBulldozer.AreaBulldozer.Mod]": "Bulldozer Khu vực",
+  "Options.SECTION[AreaBulldozer.AreaBulldozer.Mod]": "Area Bulldozer",
   "Options.SECTION[BetterBulldozer.Better_Bulldozer.BetterBulldozerMod]": "Better Bulldozer",
   "Options.SECTION[CityMonitor.CityMonitor.Mod]": "City Monitor",
   "Options.SECTION[CityStats.CityStats.Mod]": "City Stats",
   "Options.SECTION[ExtendedTooltip.ExtendedTooltip.Mod]": "Extended Tooltip",
   "Options.SECTION[I18NEverywhere.I18NEverywhere.I18NEverywhere]": "I18N Everywhere",
-  "Options.SECTION[JunctionRules.JunctionRules.Mod]": "Quy tắc Nút giao",
+  "Options.SECTION[JunctionRules.JunctionRules.Mod]": "Junction Rules",
   "Options.SECTION[MoveIt.MoveIt.Mod]": "Move It",
   "Options.SECTION[Traffic.Traffic.Mod]": "Traffic",
   "Options.SECTION[UnifiedPricing.UnifiedPricing.Mod]": "Unified Pricing",
@@ -1603,5 +1603,5 @@
   "extendedtooltip.zone_info[Mixed]": "Hỗn hợp",
   "extendedtooltip.zone_info[NA]": "Không xác định",
   "extendedtooltip.zone_info[Residential]": "Nhà ở",
-  "extendedtooltip.zone_info[Row]": "Dãy nhà"
+  "extendedtooltip.zone_info[Row]": "Nhà liền kề"
 }
