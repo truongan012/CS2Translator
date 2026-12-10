@@ -582,7 +582,7 @@ def save_progress(path, data):
 # MAIN TRANSLATION
 # =====================================================
 
-def translate_file(input_path, output_path):
+def translate_file(input_path, output_path, batch_size=BATCH_SIZE):
     input_path = Path(input_path)
     output_path = Path(output_path)
 
@@ -611,7 +611,7 @@ def translate_file(input_path, output_path):
 
     logger.info(f"Total strings: {total}")
     logger.info(f"Remaining strings: {len(remaining)}")
-    logger.info(f"Batch size: {BATCH_SIZE}")
+    logger.info(f"Batch size: {batch_size}")
     logger.info(f"Workers: {MAX_WORKERS}")
 
     if not remaining:
@@ -624,8 +624,8 @@ def translate_file(input_path, output_path):
     blocks = []
     items = list(remaining.items())
 
-    for i in range(0, len(items), BATCH_SIZE):
-        blocks.append(dict(items[i:i + BATCH_SIZE]))
+    for i in range(0, len(items), batch_size):
+        blocks.append(dict(items[i:i + batch_size]))
 
     total_blocks = len(blocks)
     logger.info(f"Total blocks: {total_blocks}")
@@ -691,6 +691,13 @@ def translate_file(input_path, output_path):
 # ENTRY
 # =====================================================
 
+def positive_int(value):
+    value = int(value)
+    if value < 1:
+        raise argparse.ArgumentTypeError("must be a positive integer")
+    return value
+
+
 def parse_args():
     parser = argparse.ArgumentParser(
         description="Translate a JSON file with Ollama and save resumable progress."
@@ -715,6 +722,12 @@ def parse_args():
         default=GLOSSARY_PATH,
         help=f"Optional glossary JSON (default: {GLOSSARY_PATH})",
     )
+    parser.add_argument(
+        "--batch-size",
+        type=positive_int,
+        default=BATCH_SIZE,
+        help=f"Number of strings per batch (default: {BATCH_SIZE})",
+    )
     return parser.parse_args()
 
 
@@ -726,4 +739,4 @@ if __name__ == "__main__":
         "__GLOSSARY_PROMPT__",
         glossary_prompt(),
     )
-    translate_file(args.input, args.output)
+    translate_file(args.input, args.output, args.batch_size)

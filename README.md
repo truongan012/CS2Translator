@@ -71,10 +71,10 @@ python scripts\ai_translate.py
 Mặc định script đọc `input\en.json`, ghi kết quả vào `output\vi_ai.json` và nạp glossary từ `referrence\glossary.json` nếu file này tồn tại. Các mặc định được xác định theo vị trí script nên vẫn hoạt động khi chạy lệnh từ thư mục khác. Có thể truyền file nguồn, file đích và glossary khác:
 
 ```powershell
-python scripts\ai_translate.py input\en.json output\vi_ai.json --glossary referrence\glossary.json
+python scripts\ai_translate.py input\en.json output\vi_ai.json --glossary referrence\glossary.json --batch-size 10
 ```
 
-Tham số `--glossary` là tùy chọn; glossary phải là JSON object ánh xạ thuật ngữ nguồn sang bản dịch. Script gửi value đến Ollama theo lô, giữ nguyên key và bảo toàn token/định dạng cần thiết. Nếu file đích đã có, các key hiện hữu được giữ lại và chỉ dịch key còn thiếu, vì vậy có thể chạy lại để tiếp tục. Kết quả AI được lưu riêng, không tự động thay thế `output\vi.json`; hãy kiểm tra và ghép bản dịch phù hợp trước khi cài. Log đầy đủ và danh sách key lỗi theo từng lần chạy được ghi vào `logs\`.
+Tham số `--glossary` là tùy chọn; glossary phải là JSON object ánh xạ thuật ngữ nguồn sang bản dịch. Dùng `--batch-size` để đổi số value được gửi đến Ollama trong mỗi lô (mặc định `20`, phải là số nguyên dương). Script giữ nguyên key và bảo toàn token/định dạng cần thiết. Nếu file đích đã có, các key hiện hữu được giữ lại và chỉ dịch key còn thiếu, vì vậy có thể chạy lại để tiếp tục. Kết quả AI được lưu riêng, không tự động thay thế `output\vi.json`; hãy kiểm tra và ghép bản dịch phù hợp trước khi cài. Log đầy đủ và danh sách key lỗi theo từng lần chạy được ghi vào `logs\`.
 
 ### 4. Kiểm tra/làm sạch dữ liệu (tùy chọn)
 
