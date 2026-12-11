@@ -29237,5 +29237,12 @@
   "extendedtooltip.zone_info[Mixed]": "Hỗn hợp",
   "extendedtooltip.zone_info[NA]": "NA",
   "extendedtooltip.zone_info[Residential]": "Nhà ở",
-  "extendedtooltip.zone_info[Row]": "Nhà liền kề"
+  "extendedtooltip.zone_info[Row]": "Nhà liền kề",
+  "Assets.NAME[DowntownMarketSet]": "Downtown Market Set",
+  "Menu.ASSET_EXTERNAL_LINK_TYPE[twitter]": "Twitter",
+  "Menu.ASSET_EXTERNAL_LINK_TYPE[bluesky]": "Bluesky",
+  "Options.UPSCALER[DLSS4]": "NVIDIA DLSS 4",
+  "Options.UPSCALER[FSR4]": "AMD FSR 4",
+  "Options.UPSCALER[FSR3]": "AMD FSR 3",
+  "Options.UPSCALER[XeSS3]": "Intel XeSS 3"
 }
