@@ -7644,5 +7644,6 @@
   "ToolOptions.TOOLTIP[ShowDistricts]": "Hiện phường xã",
   "SelectedInfoPanel.CITY_DISTRICT_VISIBILITY": "Hiển thị phường xã",
   "Properties.DISTRICT_MODIFIER_EFFECT": "{DELTA} {TYPE} (toàn phường xã)",
-  "Glossary.SECTION_CONTENT[ParkDistrictTool]": "**Dùng công cụ vẽ khu công viên để tạo công viên với hình dạng và kích thước tùy ý.**\r\n\r\n**Cách vẽ giống như khi dùng công cụ vẽ phường xã.** Chọn công cụ, đặt các nút dọc ranh giới rồi chọn lại nút đầu tiên để khép kín khu vực.\r\n\r\n<image:Media/Game/Glossary/ParkDistrictTool.png>"
+  "Glossary.SECTION_CONTENT[ParkDistrictTool]": "**Dùng công cụ vẽ khu công viên để tạo công viên với hình dạng và kích thước tùy ý.**\r\n\r\n**Cách vẽ giống như khi dùng công cụ vẽ phường xã.** Chọn công cụ, đặt các nút dọc ranh giới rồi chọn lại nút đầu tiên để khép kín khu vực.\r\n\r\n<image:Media/Game/Glossary/ParkDistrictTool.png>",
+  "Options.BENCHMARK_CPU_FRAMETIME": "CPU Frametime"
 }

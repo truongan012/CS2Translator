@@ -98,6 +98,14 @@ Sắp xếp key alphabet trực tiếp trong file JSON; khi truyền thư mục,
 python scripts\check_untranslated.py referrence\cs2lang.json
 ```
 
+Để kiểm tra key và các cấu trúc định dạng của bản dịch so với file nguồn, chạy:
+
+```powershell
+python scripts\check_translation_structure.py input\en.json output\vi_ai.json
+```
+
+Script mặc định kiểm tra `input\en.json` và `output\vi_ai.json`, ghi báo cáo chi tiết vào `logs\translation_structure_check.json`. Có thể đổi file báo cáo bằng `--output`. Script phát hiện key thiếu/thừa, value thay đổi kiểu dữ liệu, thứ tự token `__...__`, số đoạn bold Markdown, quan hệ icon-bold và link trái trong cú pháp `<left|right>`.
+
 ## Quy trình dịch chuỗi của mod
 
 Sau khi có `input\mod_en.json`, biên tập các bản dịch trong `referrence\mod_vi.json` rồi chạy:
